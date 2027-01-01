@@ -1,0 +1,10 @@
+const progress_bar = document.getElementById("inner");
+const progress_text = document.getElementById("progress_percent");
+const start_of_year = new Date(2027, 0, 1, 0, 0, 0);
+const end_of_year = new Date(2028, 0, 1, 0, 0, 0);
+const ms_pass = Date.now() - start_of_year;
+const total_ms = end_of_year - start_of_year;
+const percent = (ms_pass / total_ms) * 100;
+const rounded_percent = Math.min(Math.round(percent * 100) / 100, 100);
+progress_bar.style.width = `${rounded_percent}%`;
+progress_text.textContent = rounded_percent;
